@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AOG Foods — Kwetiau, Bakmi Jawa, Bontot Mercon, Karaage</title>
+<meta name="description" content="AOG Foods: kwetiau goreng, bakmi jawa godog, bontot mercon, tahu & tempe karaage. Pesan langsung lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char:#1A1410;
+    --chili:#FF4B1F;
+    --chili-dark:#D63A14;
+    --turmeric:#FFB627;
+    --rice:#FAF3E8;
+    --rice-dim:#F0E6D4;
+    --leaf:#2E7D32;
+    --line: rgba(26,20,16,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--rice);
+    color:var(--char);
+    font-family:'Plus Jakarta Sans',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+    cursor:default;
+  }
+  .display{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ===== Texture: subtle grain bg ===== */
+  body::before{
+    content:'';
+    position:fixed; inset:0; pointer-events:none; z-index:1;
+    background-image: radial-gradient(circle, rgba(26,20,16,0.035) 1px, transparent 1px);
+    background-size: 18px 18px;
+    opacity:0.6;
+  }
+
+  /* ===== Pixie dust cursor canvas ===== */
+  #dustCanvas{
+    position:fixed; inset:0; width:100vw; height:100vh;
+    pointer-events:none; z-index:9999;
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    background:rgba(250,243,232,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid transparent;
+    transition: border-color .3s ease;
+  }
+  header.scrolled{ border-bottom:1px solid var(--line); }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px; max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-family:'Anton',sans-serif; font-size:26px; letter-spacing:0.02em;
+    display:flex; align-items:center; gap:4px;
+  }
+  .logo span{ color:var(--chili); }
+  .nav-links{ display:flex; gap:32px; font-size:14px; font-weight:600; }
+  .nav-links a{
+    position:relative; padding:4px 0;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:2px;
+    background:var(--chili); transition:width .25s ease;
+  }
+  .nav-links a:hover::after, .nav-links a:focus-visible::after{ width:100%; }
+  .nav-wa{
+    display:flex; align-items:center; gap:8px;
+    background:var(--char); color:var(--rice);
+    font-size:14px; font-weight:700;
+    padding:10px 20px; border-radius:100px;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .nav-wa:hover, .nav-wa:focus-visible{
+    background:var(--leaf); transform:translateY(-2px) scale(1.03);
+  }
+  .nav-wa svg{ width:18px; height:18px; flex-shrink:0; }
+  .nav-toggle{ display:none; }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:160px 32px 100px;
+    overflow:hidden;
+  }
+  .hero-blob{
+    position:absolute; border-radius:50%;
+    filter:blur(60px); opacity:0.35; z-index:0;
+  }
+  .blob-1{ width:420px; height:420px; background:var(--turmeric); top:-120px; right:-100px; }
+  .blob-2{ width:320px; height:320px; background:var(--chili); bottom:-80px; left:-80px; opacity:0.25; }
+
+  .hero-grid{
+    position:relative; z-index:2;
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1fr 0.95fr; gap:48px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--chili-dark);
+    background:rgba(255,75,31,0.1);
+    padding:8px 16px; border-radius:100px;
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--chili); animation:pulse-dot 1.6s ease-in-out infinite; }
+  @keyframes pulse-dot{ 0%,100%{ opacity:1; transform:scale(1);} 50%{ opacity:0.4; transform:scale(0.7);} }
+
+  .hero h1{
+    font-size:clamp(44px, 6.2vw, 78px);
+    line-height:0.96;
+    margin-bottom:22px;
+  }
+  .hero h1 .line2{ color:var(--chili); display:block; transform:rotate(-1.5deg); transform-origin:left; margin-top:2px; }
+  .hero p.lead{
+    font-size:17px; color:rgba(26,20,16,0.65); max-width:440px; margin-bottom:34px;
+  }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:15px; font-weight:700; padding:16px 28px;
+    border-radius:100px; transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{
+    background:var(--chili); color:var(--rice);
+    box-shadow:0 4px 0 var(--chili-dark);
+  }
+  .btn-primary:hover, .btn-primary:focus-visible{
+    transform:translateY(-3px);
+    box-shadow:0 7px 0 var(--chili-dark);
+  }
+  .btn-primary:active{ transform:translateY(0); box-shadow:0 2px 0 var(--chili-dark); }
+  .btn-outline{
+    border:2px solid var(--char); color:var(--char);
+  }
+  .btn-outline:hover, .btn-outline:focus-visible{
+    background:var(--char); color:var(--rice);
+  }
+
+  .hero-visual{ position:relative; z-index:2; }
+  .hero-plate{
+    position:relative; width:100%; aspect-ratio:1/1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-plate svg{ width:88%; height:88%; animation: float-plate 4.5s ease-in-out infinite; }
+  @keyframes float-plate{ 0%,100%{ transform:translateY(0) rotate(0deg);} 50%{ transform:translateY(-14px) rotate(1.5deg);} }
+  .steam{
+    position:absolute; bottom:46%; left:50%; width:6px; height:60px;
+    pointer-events:none;
+  }
+  .badge-spicy{
+    position:absolute; top:6%; right:2%;
+    background:var(--turmeric); color:var(--char);
+    font-family:'Anton',sans-serif; font-size:13px; letter-spacing:0.03em;
+    padding:12px 16px; border-radius:50%;
+    width:84px; height:84px; display:flex; align-items:center; justify-content:center; text-align:center;
+    transform:rotate(8deg);
+    box-shadow:0 4px 14px rgba(0,0,0,0.15);
+    line-height:1.1;
+    animation: wiggle 3s ease-in-out infinite;
+  }
+  @keyframes wiggle{ 0%,100%{ transform:rotate(8deg);} 50%{ transform:rotate(13deg);} }
+
+  /* ===== MARQUEE ===== */
+  .marquee-strip{
+    background:var(--char); color:var(--rice);
+    padding:14px 0; overflow:hidden;
+    position:relative; z-index:2;
+    transform:rotate(-1deg) scale(1.02);
+    border-top:3px solid var(--turmeric); border-bottom:3px solid var(--turmeric);
+  }
+  .marquee-track{
+    display:flex; gap:40px; white-space:nowrap; width:max-content;
+    animation: marquee-scroll 24s linear infinite;
+  }
+  @keyframes marquee-scroll{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+  .marquee-item{
+    font-family:'Anton',sans-serif; font-size:16px; letter-spacing:0.02em;
+    display:flex; align-items:center; gap:14px;
+  }
+  .marquee-item .sep{ color:var(--chili); }
+
+  /* ===== MENU SECTION ===== */
+  .menu-section{ padding:110px 32px 100px; position:relative; }
+  .section-head{ text-align:center; max-width:600px; margin:0 auto 64px; }
+  .section-head .eyebrow{ margin-bottom:18px; }
+  .section-head h2{ font-size:clamp(34px, 4.4vw, 54px); line-height:1.02; margin-bottom:16px; }
+  .section-head h2 span{ color:var(--chili); }
+  .section-head p{ color:rgba(26,20,16,0.6); font-size:16px; }
+
+  .menu-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .menu-card{
+    background:#fff; border-radius:24px; overflow:hidden;
+    border:1px solid var(--line);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+    position:relative;
+  }
+  .menu-card:hover{
+    transform:translateY(-10px) rotate(-0.6deg);
+    box-shadow:0 24px 48px rgba(26,20,16,0.16);
+  }
+  .menu-card-media{
+    aspect-ratio:4/3; background:var(--rice-dim);
+    position:relative; overflow:hidden;
+  }
+  .menu-card-media svg{ width:100%; height:100%; transition:transform .5s ease; }
+  .menu-card:hover .menu-card-media svg{ transform:scale(1.07) rotate(1deg); }
+  .level-badge{
+    position:absolute; top:14px; left:14px;
+    background:var(--chili); color:#fff;
+    font-size:11px; font-weight:800; letter-spacing:0.03em; text-transform:uppercase;
+    padding:6px 12px; border-radius:100px;
+    display:flex; align-items:center; gap:5px;
+    z-index:3;
+  }
+  .menu-card-body{ padding:22px 22px 24px; }
+  .menu-card-body h3{ font-family:'Anton',sans-serif; font-size:21px; letter-spacing:0.01em; margin-bottom:8px; }
+  .menu-card-body p{ font-size:13.5px; color:rgba(26,20,16,0.6); margin-bottom:18px; line-height:1.65; min-height:44px; }
+  .menu-card-foot{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:16px; border-top:1px dashed var(--line);
+  }
+  .menu-price{ font-family:'Anton',sans-serif; font-size:19px; color:var(--chili-dark); }
+  .menu-order{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--rice-dim); display:flex; align-items:center; justify-content:center;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .menu-order:hover, .menu-order:focus-visible{
+    background:var(--leaf); transform:scale(1.1) rotate(8deg);
+  }
+  .menu-order:hover svg, .menu-order:focus-visible svg{ stroke:#fff; }
+  .menu-order svg{ width:17px; height:17px; stroke:var(--char); transition:stroke .2s ease; }
+
+  /* ===== STORY / WHY US ===== */
+  .why-section{
+    background:var(--char); color:var(--rice);
+    padding:110px 32px; position:relative; overflow:hidden;
+  }
+  .why-grid{
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:center;
+  }
+  .why-section .eyebrow{ background:rgba(255,182,39,0.15); color:var(--turmeric); }
+  .why-section .eyebrow .dot{ background:var(--turmeric); }
+  .why-section h2{ font-size:clamp(30px,3.6vw,44px); line-height:1.08; margin-bottom:20px; }
+  .why-section h2 span{ color:var(--turmeric); }
+  .why-list{ display:flex; flex-direction:column; gap:22px; margin-top:32px; }
+  .why-item{ display:flex; gap:16px; align-items:flex-start; }
+  .why-icon{
+    width:46px; height:46px; border-radius:14px; flex-shrink:0;
+    background:rgba(255,75,31,0.15); display:flex; align-items:center; justify-content:center;
+  }
+  .why-icon svg{ width:22px; height:22px; stroke:var(--chili); }
+  .why-item h4{ font-size:16px; font-weight:700; margin-bottom:4px; }
+  .why-item p{ font-size:14px; color:rgba(250,243,232,0.6); }
+
+  .why-visual{ position:relative; aspect-ratio:1/1; }
+  .why-visual svg{ width:100%; height:100%; }
+
+  /* ===== TESTI ===== */
+  .testi-section{ padding:100px 32px; }
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .testi-card{
+    background:#fff; border:1px solid var(--line); border-radius:20px; padding:28px 24px;
+    transition: transform .3s ease;
+  }
+  .testi-card:nth-child(2){ transform:translateY(-14px); }
+  .testi-card:hover{ transform:translateY(-6px); }
+  .testi-card:nth-child(2):hover{ transform:translateY(-20px); }
+  .testi-stars{ display:flex; gap:3px; margin-bottom:14px; }
+  .testi-stars svg{ width:15px; height:15px; fill:var(--turmeric); }
+  .testi-card p.quote{ font-size:14.5px; color:var(--char); margin-bottom:18px; line-height:1.7; }
+  .testi-who{ display:flex; align-items:center; gap:10px; }
+  .testi-avatar{
+    width:36px; height:36px; border-radius:50%;
+    background:var(--rice-dim); display:flex; align-items:center; justify-content:center;
+    font-family:'Anton',sans-serif; font-size:14px; color:var(--chili-dark);
+  }
+  .testi-who .name{ font-size:13px; font-weight:700; }
+  .testi-who .loc{ font-size:12px; color:rgba(26,20,16,0.5); }
+
+  /* ===== CTA ORDER ===== */
+  .cta-section{
+    padding:110px 32px; text-align:center; position:relative; overflow:hidden;
+  }
+  .cta-blob{ position:absolute; width:500px; height:500px; background:var(--chili); opacity:0.08; border-radius:50%; top:-200px; left:50%; transform:translateX(-50%); filter:blur(40px); }
+  .cta-section h2{
+    position:relative; z-index:2;
+    font-size:clamp(34px,5vw,58px); line-height:1.02; margin-bottom:18px;
+  }
+  .cta-section h2 span{ color:var(--chili); }
+  .cta-section p{ position:relative; z-index:2; color:rgba(26,20,16,0.6); font-size:16px; margin-bottom:36px; }
+  .cta-wa-big{
+    position:relative; z-index:2;
+    display:inline-flex; align-items:center; gap:14px;
+    background:var(--leaf); color:#fff;
+    font-size:18px; font-weight:800;
+    padding:20px 38px; border-radius:100px;
+    box-shadow:0 6px 0 #1B5E20;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .cta-wa-big:hover, .cta-wa-big:focus-visible{
+    transform:translateY(-4px); box-shadow:0 10px 0 #1B5E20;
+  }
+  .cta-wa-big:active{ transform:translateY(0); box-shadow:0 2px 0 #1B5E20; }
+  .cta-wa-big svg{ width:26px; height:26px; }
+  .cta-number{ position:relative; z-index:2; font-size:13px; color:rgba(26,20,16,0.5); margin-top:16px; }
+
+  /* ===== FOOTER ===== */
+  footer{ background:var(--char); color:rgba(250,243,232,0.55); padding:56px 32px 28px; }
+  .footer-grid{
+    max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:40px;
+    padding-bottom:36px; border-bottom:1px solid rgba(250,243,232,0.12);
+  }
+  .footer-logo{ font-family:'Anton',sans-serif; font-size:24px; color:var(--rice); margin-bottom:12px; }
+  .footer-logo span{ color:var(--chili); }
+  .footer-desc{ font-size:13.5px; max-width:280px; line-height:1.7; }
+  .footer-col h4{ font-size:13px; font-weight:700; color:var(--rice); margin-bottom:14px; text-transform:uppercase; letter-spacing:0.03em; }
+  .footer-col a, .footer-col .fline{ display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:10px; color:rgba(250,243,232,0.55); }
+  .footer-col a:hover, .footer-col a:focus-visible{ color:var(--rice); }
+  .footer-col svg{ width:15px; height:15px; flex-shrink:0; }
+  .footer-bottom{ max-width:1180px; margin:0 auto; padding-top:22px; font-size:12.5px; color:rgba(250,243,232,0.35); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+
+  /* ===== Floating WA button ===== */
+  .float-wa{
+    position:fixed; bottom:24px; right:24px; z-index:150;
+    width:60px; height:60px; border-radius:50%;
+    background:var(--leaf); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 20px rgba(46,125,50,0.4);
+    transition: transform .25s ease;
+  }
+  .float-wa:hover, .float-wa:focus-visible{ transform:scale(1.1); }
+  .float-wa svg{ width:30px; height:30px; }
+  .float-wa-ring{
+    position:absolute; inset:-6px; border-radius:50%; border:2px solid var(--leaf);
+    animation: ring-pulse 2s ease-out infinite;
+  }
+  @keyframes ring-pulse{ 0%{ transform:scale(0.9); opacity:0.7;} 100%{ transform:scale(1.4); opacity:0;} }
+
+  /* ===== Reveal ===== */
+  .reveal{ opacity:0; transform:translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+
+  a:focus-visible, button:focus-visible{ outline:3px solid var(--turmeric); outline-offset:2px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px){
+    .nav-links{ display:none; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-visual{ order:-1; max-width:340px; margin:0 auto; }
+    .menu-grid{ grid-template-columns:repeat(2,1fr); }
+    .why-grid{ grid-template-columns:1fr; gap:40px; }
+    .why-visual{ max-width:320px; margin:0 auto; order:-1; }
+    .testi-grid{ grid-template-columns:1fr; }
+    .testi-card:nth-child(2){ transform:none; }
+    .testi-card:nth-child(2):hover{ transform:translateY(-6px); }
+    .footer-grid{ grid-template-columns:1fr 1fr; row-gap:32px; }
+  }
+  @media (max-width:560px){
+    .menu-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr; }
+    .hero{ padding:140px 20px 70px; }
+    .menu-section, .why-section, .testi-section, .cta-section{ padding-left:20px; padding-right:20px; }
+    .nav-wa span{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="dustCanvas" aria-hidden="true"></canvas>
+
+<header id="siteHeader">
+  <nav>
+    <a href="#" class="logo">AOG<span>.</span>FOODS</a>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#kenapa">Kenapa AOG</a>
+      <a href="#testimoni">Testimoni</a>
+    </div>
+    <a href="https://wa.me/6282113254061" class="nav-wa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 3.7a8.93 8.93 0 0 0-7.73 13.4L3 21l4.02-1.3a8.9 8.9 0 0 0 5.03 1.55h.01a8.93 8.93 0 0 0 5.54-15.93ZM12.06 19.7a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.81.9.92-2.73-.18-.28a7.42 7.42 0 0 1 11.58-9.16 7.36 7.36 0 0 1 2.18 5.26 7.43 7.43 0 0 1-7.64 7.21Zm4.07-5.56c-.22-.11-1.31-.65-1.52-.72-.2-.08-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.17-.48.06a6.08 6.08 0 0 1-1.79-1.1 6.7 6.7 0 0 1-1.23-1.53c-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.68-1.64-.18-.43-.36-.37-.5-.38h-.43a.82.82 0 0 0-.6.28 2.5 2.5 0 0 0-.78 1.86c0 1.1.8 2.16.91 2.31.11.15 1.57 2.4 3.81 3.36.53.23.94.37 1.27.47.53.17 1.01.15 1.4.09.43-.06 1.31-.53 1.49-1.05.18-.51.18-.95.13-1.04-.05-.1-.2-.16-.42-.27Z"/></svg>
+      <span>082113254061</span>
+    </a>
+    <button class="nav-toggle" aria-label="Buka menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-blob blob-1" aria-hidden="true"></div>
+  <div class="hero-blob blob-2" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div class="reveal in">
+      <p class="eyebrow"><span class="dot"></span>Baru digoreng, langsung dianter</p>
+      <h1 class="display">Lapar bikin<span class="line2">resah? Gas!</span></h1>
+      <p class="lead">Kwetiau goreng, bakmi jawa godog, bontot mercon, sampai tahu &amp; tempe karaage — semua diracik fresh dari dapur AOG Foods, tinggal chat WhatsApp.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          Lihat menu
+        </a>
+        <a href="https://wa.me/6282113254061" class="btn btn-outline" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal in">
+      <div class="hero-plate" id="heroPlate">
+        <div class="badge-spicy display">PEDAS<br>NENDANG</div>
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="200" cy="320" rx="150" ry="22" fill="#1A1410" opacity="0.08"/>
+          <circle cx="200" cy="200" r="170" fill="#FFFFFF"/>
+          <circle cx="200" cy="200" r="170" fill="none" stroke="#F0E6D4" stroke-width="14"/>
+          <circle cx="200" cy="200" r="138" fill="#FAF3E8"/>
+          <g transform="translate(200,196)">
+            <path d="M-95,18 C-80,-26 -20,-44 30,-38 C82,-32 108,8 92,40 C76,70 18,76 -28,66 C-66,58 -108,52 -95,18 Z" fill="#FFB627"/>
+            <path d="M-70,10 C-58,-16 -10,-30 28,-24 C62,-18 80,6 68,28 C56,48 12,52 -20,44 C-48,38 -80,32 -70,10 Z" fill="#FF4B1F" opacity="0.85"/>
+            <path d="M-50,-2 q40,-22 90,4" stroke="#FAF3E8" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <path d="M-44,18 q44,-16 96,2" stroke="#FAF3E8" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <ellipse cx="40" cy="-6" rx="13" ry="9" fill="#FFD66B"/>
+            <ellipse cx="-30" cy="32" rx="11" ry="8" fill="#FFD66B"/>
+            <circle cx="-10" cy="-18" r="6" fill="#2E7D32"/>
+            <circle cx="20" cy="30" r="6" fill="#2E7D32"/>
+            <circle cx="-55" cy="2" r="5.5" fill="#2E7D32"/>
+            <path d="M55,10 C66,4 70,-8 64,-16 C72,-14 78,-2 70,8 C66,13 60,13 55,10 Z" fill="#D63A14"/>
+          </g>
+        </svg>
+        <svg class="steam" viewBox="0 0 20 80" aria-hidden="true">
+          <path id="steamPath" d="M10,80 C2,64 18,52 10,38 C2,24 18,12 10,0" stroke="#FAF3E8" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.0"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Kwetiau goreng <span class="sep">★</span></span>
+    <span class="marquee-item">Bakmi jawa godog <span class="sep">★</span></span>
+    <span class="marquee-item">Bontot mercon <span class="sep">★</span></span>
+    <span class="marquee-item">Tahu karaage <span class="sep">★</span></span>
+    <span class="marquee-item">Tempe karaage <span class="sep">★</span></span>
+    <span class="marquee-item">Kwetiau goreng <span class="sep">★</span></span>
+    <span class="marquee-item">Bakmi jawa godog <span class="sep">★</span></span>
+    <span class="marquee-item">Bontot mercon <span class="sep">★</span></span>
+    <span class="marquee-item">Tahu karaage <span class="sep">★</span></span>
+    <span class="marquee-item">Tempe karaage <span class="sep">★</span></span>
+  </div>
+</div>
+
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span>Menu andalan</p>
+      <h2 class="display">5 menu yang bikin <span>nagih</span></h2>
+      <p>Semua dimasak fresh saat dipesan — bukan stok dingin yang dipanaskan ulang.</p>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<section class="why-section" id="kenapa">
+  <div class="why-grid">
+    <div class="reveal">
+      <p class="eyebrow"><span class="dot"></span>Kenapa pilih AOG Foods</p>
+      <h2 class="display">Bukan cuma kenyang, <span>tapi nagih</span></h2>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M5 9l-1 4a8 8 0 0 0 16 0l-1-4M3 9h18"/></svg></div>
+          <div><h4>Digoreng &amp; diracik saat dipesan</h4><p>Tidak ada yang nunggu dingin di etalase — semua diproses begitu chat masuk.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div>
+          <div><h4>Level pedas bisa disesuaikan</h4><p>Dari yang ramah lambung sampai mercon beneran, tinggal bilang waktu pesan.</p></div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l6 6L21 6"/></svg></div>
+          <div><h4>Resep khas dijaga konsisten</h4><p>Bontot mercon dan bakmi godog tetap pakai resep rumahan, bukan versi instan.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="180" cy="180" r="170" fill="none" stroke="#FFB627" stroke-width="1.5" stroke-dasharray="3 9" opacity="0.4"/>
+        <g transform="translate(180,178)">
+          <ellipse cx="0" cy="100" rx="120" ry="16" fill="#000" opacity="0.18"/>
+          <path d="M-110,40 C-110,-10 -70,-50 0,-50 C70,-50 110,-10 110,40 L100,46 C100,66 60,80 0,80 C-60,80 -100,66 -100,46 Z" fill="#1A1410"/>
+          <ellipse cx="0" cy="40" rx="110" ry="20" fill="#FF4B1F"/>
+          <path d="M-95,32 C-78,10 -30,-2 10,2 C50,6 80,22 86,34 C70,48 30,58 -10,56 C-50,54 -84,48 -95,32 Z" fill="#FFB627"/>
+          <circle cx="-40" cy="22" r="7" fill="#2E7D32"/>
+          <circle cx="10" cy="14" r="7" fill="#2E7D32"/>
+          <circle cx="50" cy="26" r="7" fill="#2E7D32"/>
+          <circle cx="-10" cy="38" r="6" fill="#D63A14"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="testi-section" id="testimoni">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="dot"></span>Kata pelanggan</p>
+      <h2 class="display">Mereka udah <span>nyobain</span></h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars" aria-hidden="true">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+        </div>
+        <p class="quote">"Bontot merconnya beneran nendang, rasa nya nikmat banget. Akhirnya nemu yang otentik."</p>
+        <div class="testi-who">
+          <div class="testi-avatar">AY</div>
+          <div><div class="name">Astira Y.</div><div class="loc">Serang</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars" aria-hidden="true">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+        </div>
+        <p class="quote">"Tahu sama tempe karaage-nya kriuk banget, anak-anak di rumah jadi doyan makan tahu tempe."</p>
+        <div class="testi-who">
+          <div class="testi-avatar">TP</div>
+          <div><div class="name">Tria P.</div><div class="loc">Cilegon</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars" aria-hidden="true">
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+          <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L10 14.9 4.4 18l1.4-6.2L1 7.5l6.4-.6L10 1z"/></svg>
+        </div>
+        <p class="quote">"Bakmi jawa nya hangat dan pas di lidah, berasa kayak beli langsung di jawa."</p>
+        <div class="testi-who">
+          <div class="testi-avatar">RA</div>
+          <div><div class="name">Ranti A.</div><div class="loc">Serang</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="pesan">
+  <div class="cta-blob" aria-hidden="true"></div>
+  <p class="eyebrow"><span class="dot"></span>Tinggal selangkah lagi</p>
+  <h2 class="display">Udah kebayang <span>rasanya?</span></h2>
+  <p>Chat sekarang, sebutkan menu dan level pedasnya, kami siapkan langsung.</p>
+  <a href="https://wa.me/6282113254061" class="cta-wa-big" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 3.7a8.93 8.93 0 0 0-7.73 13.4L3 21l4.02-1.3a8.9 8.9 0 0 0 5.03 1.55h.01a8.93 8.93 0 0 0 5.54-15.93ZM12.06 19.7a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.81.9.92-2.73-.18-.28a7.42 7.42 0 0 1 11.58-9.16 7.36 7.36 0 0 1 2.18 5.26 7.43 7.43 0 0 1-7.64 7.21Zm4.07-5.56c-.22-.11-1.31-.65-1.52-.72-.2-.08-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.17-.48.06a6.08 6.08 0 0 1-1.79-1.1 6.7 6.7 0 0 1-1.23-1.53c-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.68-1.64-.18-.43-.36-.37-.5-.38h-.43a.82.82 0 0 0-.6.28 2.5 2.5 0 0 0-.78 1.86c0 1.1.8 2.16.91 2.31.11.15 1.57 2.4 3.81 3.36.53.23.94.37 1.27.47.53.17 1.01.15 1.4.09.43-.06 1.31-.53 1.49-1.05.18-.51.18-.95.13-1.04-.05-.1-.2-.16-.42-.27Z"/></svg>
+    Chat WhatsApp sekarang
+  </a>
+  <p class="cta-number">082113254061 · respon cepat tiap hari</p>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">AOG<span>.</span>FOODS</div>
+      <p class="footer-desc">Dapur rumahan yang menyajikan kwetiau, bakmi jawa, bontot mercon, dan karaage dengan resep yang dijaga konsisten, fresh setiap pesanan.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Jelajahi</h4>
+      <a href="#menu">Menu</a>
+      <a href="#kenapa">Kenapa AOG</a>
+      <a href="#testimoni">Testimoni</a>
+    </div>
+    <div class="footer-col">
+      <h4>Hubungi kami</h4>
+      <a href="https://wa.me/6282113254061" target="_blank" rel="noopener" class="fline">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 3.7a8.93 8.93 0 0 0-7.73 13.4L3 21l4.02-1.3a8.9 8.9 0 0 0 5.03 1.55h.01a8.93 8.93 0 0 0 5.54-15.93ZM12.06 19.7a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.81.9.92-2.73-.18-.28a7.42 7.42 0 0 1 11.58-9.16 7.36 7.36 0 0 1 2.18 5.26 7.43 7.43 0 0 1-7.64 7.21Z"/></svg>
+        082113254061
+      </a>
+      <div class="fline">Serang, Banten</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AOG Foods</span>
+    <span>Digoreng dengan niat, dianter dengan cepat</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/6282113254061" class="float-wa" target="_blank" rel="noopener" aria-label="Pesan via WhatsApp">
+  <div class="float-wa-ring" aria-hidden="true"></div>
+  <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 3.7a8.93 8.93 0 0 0-7.73 13.4L3 21l4.02-1.3a8.9 8.9 0 0 0 5.03 1.55h.01a8.93 8.93 0 0 0 5.54-15.93ZM12.06 19.7a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.81.9.92-2.73-.18-.28a7.42 7.42 0 0 1 11.58-9.16 7.36 7.36 0 0 1 2.18 5.26 7.43 7.43 0 0 1-7.64 7.21Zm4.07-5.56c-.22-.11-1.31-.65-1.52-.72-.2-.08-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.17-.48.06a6.08 6.08 0 0 1-1.79-1.1 6.7 6.7 0 0 1-1.23-1.53c-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.68-1.64-.18-.43-.36-.37-.5-.38h-.43a.82.82 0 0 0-.6.28 2.5 2.5 0 0 0-.78 1.86c0 1.1.8 2.16.91 2.31.11.15 1.57 2.4 3.81 3.36.53.23.94.37 1.27.47.53.17 1.01.15 1.4.09.43-.06 1.31-.53 1.49-1.05.18-.51.18-.95.13-1.04-.05-.1-.2-.16-.42-.27Z"/></svg>
+</a>
+
+<script>
+const MENU_ITEMS = [
+  {
+    name: "Kwetiau Goreng AOG",
+    desc: "Kwetiau kenyal yang digoreng khas AOG.",
+    price: "Rp 15.000",
+    level: "Level 1-3",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="300" fill="#F0E6D4"/>
+      <ellipse cx="200" cy="225" rx="150" ry="20" fill="#1A1410" opacity="0.06"/>
+      <circle cx="200" cy="150" r="118" fill="#FFFFFF"/>
+      <circle cx="200" cy="150" r="118" fill="none" stroke="#E3D6BD" stroke-width="8"/>
+      <g transform="translate(200,148)">
+        <path d="M-90,12 C-86,-30 -40,-52 10,-46 C56,-40 92,-14 86,18 C80,48 30,58 -18,52 C-58,48 -94,42 -90,12 Z" fill="#FAF3E8"/>
+        <path d="M-70,4 q20,-20 50,-18 t50,16" stroke="#FFB627" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M-60,20 q24,-16 56,-12 t44,18" stroke="#FFB627" stroke-width="9" fill="none" stroke-linecap="round" opacity="0.85"/>
+        <path d="M-44,-12 q24,-14 54,-8 t40,16" stroke="#D63A14" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+        <ellipse cx="-20" cy="-4" rx="16" ry="11" fill="#FFD66B"/>
+        <ellipse cx="30" cy="20" rx="14" ry="10" fill="#FFD66B"/>
+        <circle cx="-50" cy="22" r="7" fill="#FF4B1F"/>
+        <circle cx="-50" cy="22" r="7" fill="#FF4B1F"/>
+        <circle cx="50" cy="-8" r="6" fill="#FF4B1F"/>
+        <circle cx="0" cy="36" r="6" fill="#2E7D32"/>
+        <circle cx="-26" cy="40" r="5" fill="#2E7D32"/>
+        <path d="M55,-20 C66,-26 76,-18 72,-6 C68,4 56,6 50,-2 C46,-8 48,-16 55,-20 Z" fill="#D63A14"/>
+      </g>
+    </svg>`
+  },
+  {
+    name: "Bakmi Jawa Godog",
+    desc: "Mie godog kuah gurih khas Jawa.",
+    price: "Rp 15.000",
+    level: "Level 1-3",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="300" fill="#F0E6D4"/>
+      <ellipse cx="200" cy="232" rx="140" ry="18" fill="#1A1410" opacity="0.06"/>
+      <ellipse cx="200" cy="160" rx="128" ry="78" fill="#FFFFFF"/>
+      <ellipse cx="200" cy="160" rx="128" ry="78" fill="none" stroke="#E3D6BD" stroke-width="8"/>
+      <ellipse cx="200" cy="158" rx="104" ry="58" fill="#FFE9A8"/>
+      <path d="M90,150 q30,-16 60,2 t60,-4 t60,8" stroke="#FFB627" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.8"/>
+      <path d="M96,168 q28,14 58,0 t58,4 t52,-8" stroke="#D63A14" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.5"/>
+      <ellipse cx="150" cy="142" rx="20" ry="15" fill="#FAF3E8" stroke="#FFB627" stroke-width="3"/>
+      <circle cx="150" cy="142" r="7" fill="#FFB627"/>
+      <path d="M230,130 q18,-10 34,2 q-4,16 -22,18 q-18,2 -12,-20Z" fill="#D6883A"/>
+      <circle cx="120" cy="180" r="5" fill="#2E7D32"/>
+      <circle cx="260" cy="172" r="5" fill="#2E7D32"/>
+      <circle cx="200" cy="190" r="5" fill="#2E7D32"/>
+      <g opacity="0.7">
+        <circle cx="170" cy="120" r="2" fill="#fff"/>
+        <circle cx="210" cy="115" r="2" fill="#fff"/>
+        <circle cx="195" cy="128" r="2" fill="#fff"/>
+      </g>
+      <path d="M195,82 C188,68 198,58 196,46" stroke="#FAF3E8" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M215,86 C210,72 220,64 216,50" stroke="#FAF3E8" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.55"/>
+    </svg>`
+  },
+  {
+    name: "Bontot Mercon",
+    desc: "Bontot ikan khas Banten yang digoreng dengan bumbu mercon khas AOG.",
+    price: "Rp 15.000",
+    level: "Level 1-3",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="300" fill="#F0E6D4"/>
+      <ellipse cx="200" cy="228" rx="140" ry="18" fill="#1A1410" opacity="0.06"/>
+      <rect x="86" y="86" width="228" height="148" rx="20" fill="#FFFFFF"/>
+      <rect x="86" y="86" width="228" height="148" rx="20" fill="none" stroke="#E3D6BD" stroke-width="8"/>
+      <g transform="translate(200,162)">
+        <rect x="-78" y="-26" width="58" height="34" rx="10" fill="#E0A53C" transform="rotate(-8)"/>
+        <rect x="-14" y="-32" width="58" height="34" rx="10" fill="#D6883A" transform="rotate(5)"/>
+        <rect x="22" y="-6" width="58" height="34" rx="10" fill="#E0A53C" transform="rotate(-4)"/>
+        <rect x="-58" y="10" width="58" height="34" rx="10" fill="#D6883A" transform="rotate(7)"/>
+        <path d="M-90,30 C-40,18 40,18 90,32 C70,52 -50,52 -90,30 Z" fill="#FF4B1F"/>
+        <path d="M-80,28 C-35,18 35,18 80,30" stroke="#D63A14" stroke-width="4" fill="none" opacity="0.6"/>
+        <circle cx="-60" cy="34" r="4" fill="#FFB627"/>
+        <circle cx="-10" cy="40" r="4" fill="#FFB627"/>
+        <circle cx="40" cy="32" r="4" fill="#FFB627"/>
+        <circle cx="10" cy="30" r="4" fill="#FFB627"/>
+        <path d="M70,-44 C82,-50 92,-42 88,-30 C84,-20 72,-18 66,-26 C62,-32 64,-40 70,-44 Z" fill="#2E7D32"/>
+        <path d="M-70,-40 C-58,-46 -48,-38 -52,-26 C-56,-16 -68,-14 -74,-22 C-78,-28 -76,-36 -70,-40 Z" fill="#D63A14"/>
+      </g>
+    </svg>`
+  },
+  {
+    name: "Tahu Karaage",
+    desc: "Tahu lembut berlapis tepung karaage, digoreng kriuk, disajikan dengan saus khas AOG.",
+    price: "Rp 15.000",
+    level: "Level 1-3",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="300" fill="#F0E6D4"/>
+      <ellipse cx="200" cy="228" rx="140" ry="18" fill="#1A1410" opacity="0.06"/>
+      <circle cx="200" cy="156" r="116" fill="#FFFFFF"/>
+      <circle cx="200" cy="156" r="116" fill="none" stroke="#E3D6BD" stroke-width="8"/>
+      <g>
+        <rect x="120" y="118" width="64" height="64" rx="10" fill="#FFD66B" transform="rotate(-6 152 150)"/>
+        <rect x="120" y="118" width="64" height="64" rx="10" fill="none" stroke="#E0A53C" stroke-width="3" transform="rotate(-6 152 150)"/>
+        <rect x="200" y="108" width="64" height="64" rx="10" fill="#FFCB4F" transform="rotate(5 232 140)"/>
+        <rect x="200" y="108" width="64" height="64" rx="10" fill="none" stroke="#E0A53C" stroke-width="3" transform="rotate(5 232 140)"/>
+        <rect x="160" y="172" width="64" height="64" rx="10" fill="#FFD66B" transform="rotate(-3 192 204)"/>
+        <rect x="160" y="172" width="64" height="64" rx="10" fill="none" stroke="#E0A53C" stroke-width="3" transform="rotate(-3 192 204)"/>
+        <g fill="#E0A53C" opacity="0.5">
+          <circle cx="140" cy="130" r="1.6"/><circle cx="160" cy="142" r="1.6"/><circle cx="150" cy="160" r="1.6"/>
+          <circle cx="225" cy="118" r="1.6"/><circle cx="245" cy="135" r="1.6"/><circle cx="230" cy="150" r="1.6"/>
+          <circle cx="178" cy="186" r="1.6"/><circle cx="200" cy="200" r="1.6"/><circle cx="185" cy="216" r="1.6"/>
+        </g>
+        <path d="M210,200 q20,-6 30,8 q-6,16 -24,14 q-16,-2 -6,-22Z" fill="#FAF3E8" stroke="#FFB627" stroke-width="2.5"/>
+        <circle cx="225" cy="208" r="2" fill="#FF4B1F"/>
+        <circle cx="232" cy="202" r="2" fill="#FF4B1F"/>
+      </g>
+    </svg>`
+  },
+  {
+    name: "Tempe Karaage",
+    desc: "Tempe pilihan dibalut tepung karaage gurih, kriuk di luar, empuk gurih di dalam, disajikan dengan saus khas AOG",
+    price: "Rp 15.000",
+    level: "level 1-3",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="300" fill="#F0E6D4"/>
+      <ellipse cx="200" cy="228" rx="140" ry="18" fill="#1A1410" opacity="0.06"/>
+      <circle cx="200" cy="156" r="116" fill="#FFFFFF"/>
+      <circle cx="200" cy="156" r="116" fill="none" stroke="#E3D6BD" stroke-width="8"/>
+      <g>
+        <rect x="124" y="116" width="58" height="76" rx="8" fill="#D6883A" transform="rotate(-8 153 154)"/>
+        <rect x="124" y="116" width="58" height="76" rx="8" fill="none" stroke="#A8631F" stroke-width="3" transform="rotate(-8 153 154)"/>
+        <rect x="200" y="110" width="58" height="76" rx="8" fill="#E0A53C" transform="rotate(6 229 148)"/>
+        <rect x="200" y="110" width="58" height="76" rx="8" fill="none" stroke="#A8631F" stroke-width="3" transform="rotate(6 229 148)"/>
+        <rect x="166" y="166" width="58" height="76" rx="8" fill="#D6883A" transform="rotate(-3 195 204)"/>
+        <rect x="166" y="166" width="58" height="76" rx="8" fill="none" stroke="#A8631F" stroke-width="3" transform="rotate(-3 195 204)"/>
+        <g fill="#FAF3E8" opacity="0.85">
+          <circle cx="140" cy="135" r="3"/><circle cx="155" cy="150" r="2.5"/><circle cx="145" cy="170" r="3"/>
+          <circle cx="218" cy="128" r="3"/><circle cx="235" cy="145" r="2.5"/><circle cx="222" cy="165" r="3"/>
+          <circle cx="180" cy="188" r="3"/><circle cx="198" cy="205" r="2.5"/><circle cx="185" cy="222" r="3"/>
+        </g>
+        <path d="M225,196 q18,-8 30,4 q-2,18 -20,18 q-18,0 -10,-22Z" fill="#FAF3E8" stroke="#FFB627" stroke-width="2.5"/>
+        <circle cx="238" cy="206" r="2" fill="#2E7D32"/>
+      </g>
+    </svg>`
+  }
+];
+
+/* ===== Header scroll shadow ===== */
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 8);
+}, { passive: true });
+
+/* ===== Render menu grid ===== */
+const levelIcon = {
+  Ringan: '🌶',
+  Sedang: '🌶🌶',
+  Mercon: '🌶🌶🌶'
+};
+
+function renderMenu(){
+  const grid = document.getElementById('menuGrid');
+  if(!grid || typeof MENU_ITEMS === 'undefined') return;
+  grid.innerHTML = MENU_ITEMS.map((item, i) => `
+    <div class="menu-card reveal" style="transition-delay:${i * 70}ms">
+      <div class="menu-card-media">
+        <span class="level-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2c-1 3-4 4-4 8a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1.2-3.3.1 1 0 2-1 2.6 0-2.6-1.4-4-2.8-7.3z"/></svg>${item.level}</span>
+        ${item.svg}
+      </div>
+      <div class="menu-card-body">
+        <h3>${item.name}</h3>
+        <p>${item.desc}</p>
+        <div class="menu-card-foot">
+          <span class="menu-price">${item.price}</span>
+          <a class="menu-order" href="https://wa.me/6282113254061?text=${encodeURIComponent('Halo AOG Foods, saya mau pesan ' + item.name)}" target="_blank" rel="noopener" aria-label="Pesan ${item.name} via WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveals();
+}
+
+/* ===== Scroll reveal ===== */
+let io;
+function observeReveals(){
+  if(!io){
+    io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+  }
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+}
+
+/* ===== Steam animation on hero plate ===== */
+function animateSteam(){
+  const steam = document.getElementById('steamPath');
+  if(!steam) return;
+  let t = 0;
+  function tick(){
+    t += 0.015;
+    const opacity = (Math.sin(t) + 1) / 2 * 0.5 + 0.1;
+    const offset = Math.sin(t * 1.3) * 4;
+    steam.setAttribute('opacity', opacity.toFixed(2));
+    steam.setAttribute('transform', `translate(${offset},0)`);
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+/* =========================================================
+   PIXIE DUST CURSOR — percikan cabai & bumbu
+   Particles spawn along mouse movement, drift up/out, fade.
+   Respects prefers-reduced-motion.
+   ========================================================= */
+function initPixieDust(){
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('dustCanvas');
+  if(!canvas || prefersReduced) {
+    if(canvas) canvas.remove();
+    return;
+  }
+
+  const ctx = canvas.getContext('2d');
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let width, height;
+
+  function resize(){
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COLORS = [
+    { r: 255, g: 75,  b: 31  },  // chili red
+    { r: 255, g: 182, b: 39  },  // turmeric gold
+    { r: 214, g: 58,  b: 20  },  // chili dark
+    { r: 255, g: 214, b: 107 },  // light spice gold
+  ];
+
+  const particles = [];
+  const MAX_PARTICLES = 160;
+  let lastX = null, lastY = null;
+  let lastSpawn = 0;
+  let pointerActive = false;
+  let touchMode = false;
+
+  function spawnBurst(x, y, count){
+    for(let i = 0; i < count; i++){
+      if(particles.length >= MAX_PARTICLES) particles.shift();
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 0.4 + Math.random() * 1.6;
+      const c = COLORS[Math.floor(Math.random() * COLORS.length)];
+      particles.push({
+        x: x + (Math.random() - 0.5) * 6,
+        y: y + (Math.random() - 0.5) * 6,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.6,
+        size: 1.5 + Math.random() * 2.8,
+        life: 1,
+        decay: 0.012 + Math.random() * 0.018,
+        color: c,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.2,
+        shape: Math.random() < 0.35 ? 'fleck' : 'dot'
+      });
+    }
+  }
+
+  function handleMove(x, y){
+    pointerActive = true;
+    const now = performance.now();
+    if(lastX !== null){
+      const dx = x - lastX, dy = y - lastY;
+      const dist = Math.hypot(dx, dy);
+      if(dist > 4 && now - lastSpawn > 16){
+        const count = Math.min(3, Math.max(1, Math.floor(dist / 18)));
+        spawnBurst(x, y, count);
+        lastSpawn = now;
+      }
+    }
+    lastX = x; lastY = y;
+  }
+
+  window.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY), { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    touchMode = true;
+    if(e.touches[0]) handleMove(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  window.addEventListener('mouseleave', () => { pointerActive = false; lastX = null; lastY = null; });
+
+  function drawFleck(p){
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = `rgba(${p.color.r},${p.color.g},${p.color.b},${p.life})`;
+    ctx.beginPath();
+    ctx.moveTo(0, -p.size * 1.6);
+    ctx.lineTo(p.size * 0.9, p.size * 0.8);
+    ctx.lineTo(-p.size * 0.9, p.size * 0.8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawDot(p){
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(${p.color.r},${p.color.g},${p.color.b},${p.life})`;
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function tick(){
+    ctx.clearRect(0, 0, width, height);
+    for(let i = particles.length - 1; i >= 0; i--){
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.02; // gentle gravity
+      p.vx *= 0.985;
+      p.rot += p.vrot;
+      p.life -= p.decay;
+      if(p.life <= 0){
+        particles.splice(i, 1);
+        continue;
+      }
+      if(p.shape === 'fleck') drawFleck(p);
+      else drawDot(p);
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+/* ===== Init ===== */
+document.addEventListener('DOMContentLoaded', () => {
+  renderMenu();
+  observeReveals();
+  animateSteam();
+  initPixieDust();
+});
+
+</script>
+</body>
+</html>
